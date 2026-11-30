@@ -70,3 +70,15 @@ resource "cloudflare_dns_record" "index_api" {
   proxied = true
   content = data.hcloud_load_balancer.ingress.ipv4
 }
+
+///////////////////
+//// AUDIORAMA ////
+///////////////////
+resource "cloudflare_dns_record" "audiorama" {
+  zone_id = var.cloudflare_zone_id
+  name    = "audiorama"
+  type    = "A"
+  ttl     = 1
+  proxied = true
+  content = data.hcloud_load_balancer.ingress.ipv4
+}
