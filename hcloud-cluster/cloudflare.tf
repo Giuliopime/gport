@@ -79,6 +79,7 @@ resource "cloudflare_dns_record" "audiorama" {
   name    = "audiorama"
   type    = "A"
   ttl     = 1
-  proxied = true
+  # DNS only: the API authenticates with its own tokens, and the native apps/MCP can't go through Cloudflare Access
+  proxied = false
   content = data.hcloud_load_balancer.ingress.ipv4
 }
