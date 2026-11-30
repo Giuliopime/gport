@@ -20,6 +20,12 @@ service:
     "load-balancer.hetzner.cloud/health-check-interval": "15s"
     "load-balancer.hetzner.cloud/health-check-timeout": "10s"
     "load-balancer.hetzner.cloud/health-check-retries": "3"
+  # With Cluster, kube-proxy SNATs the load balancer's connections to a node or tunnel address (192.168.x.x or the
+  # node's public ip) when forwarding them to a Traefik pod. That source is not in proxyProtocol.trustedIPs, so Traefik
+  # ignored the proxy protocol header and saw that address as the client. With Local the source is the load balancer's
+  # private ip; nodes without a Traefik pod fail the health check and get no traffic.
+  spec:
+    externalTrafficPolicy: Local
 
 # Trust X-Forwarded-For from any source, like ingress-nginx did with use-forwarded-headers. index-api reads the client ip from it.
 ports:
