@@ -43,3 +43,18 @@ ports:
         - 10.0.0.0/8
     forwardedHeaders:
       insecure: true
+
+# Access logs of failed requests only, with the addresses involved, to see which client address Traefik matches
+# (ClientHost is the proxy protocol source when the load balancer sends one)
+accessLog:
+  enabled: true
+  format: json
+  filters:
+    statusCodes: "400-599"
+  fields:
+    headers:
+      defaultMode: drop
+      names:
+        X-Forwarded-For: keep
+        X-Real-Ip: keep
+        Cf-Connecting-Ip: keep
